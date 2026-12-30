@@ -1,0 +1,30 @@
+name: Kernel build and boot tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and emulation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential clang lld xorriso qemu-system-x86 ovmf
+      - name: Build all kernels and boot the ISO
+        run: |
+          make -j4 iso
+          make test
+          python3 tests/boot.py uefi
+          make negative
+          python3 tests/storage.py bios uefi
+          make keyboard
+      - name: Keep the tested image and serial logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shikharos-x86-ci
+          path: |
+            build/ShikharOS.iso
+            build/test-logs

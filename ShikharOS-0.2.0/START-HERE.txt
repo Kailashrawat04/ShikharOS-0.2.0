@@ -1,0 +1,30 @@
+ShikharOS 0.2.0     /     Virtual machine edition
+
+Start on Windows
+1. Extract the full ZIP to a folder you can write to.
+2. Install QEMU for 64-bit Windows if you need it.
+   https://www.qemu.org/download/#windows
+3. Double-click Run-Windows.cmd and click inside the virtual PC.
+4. At the shikhar> prompt type desktop and press Enter.
+
+Save a note
+Press N, type hello.txt and press Enter. Write a line. Press Ctrl+S.
+Look for Saved to disk. Press Esc to return to Files, then Q for the shell.
+Use disk to check persistence. Type halt, wait for CPU halted and close QEMU.
+Start the same launcher again. Type cat /home/guest/hello.txt to read the note.
+
+Files are stored in data\home.raw in this extracted folder. Keep that file.
+Back it up while QEMU is closed. The ISO by itself boots a RAM-only session.
+Do not store secrets here. The data file is unencrypted.
+
+On Linux or macOS install QEMU, open the extracted directory and run
+sh run.sh --gui
+Use sh run.sh for a serial terminal. Press Ctrl+C to stop the serial VM.
+The shell commands help, info, disk, net test and run demo are good starting points.
+
+The virtual LAN is restricted to local diagnostics. For no adapter, run
+Run-Windows.cmd --offline
+or use sh run.sh --gui --offline
+
+This early OS is intended for QEMU. Do not install it on your PC, flash a
+drive or attach a physical disk. See README.md for build and test commands.

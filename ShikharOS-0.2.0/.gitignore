@@ -1,0 +1,13 @@
+/build/
+/release/*
+*.iso
+*.o
+*.elf
+__pycache__/
+*.pyc
+.env
+*.fd
+*.log
+/data/
+*.raw
+!/release/empty.raw
